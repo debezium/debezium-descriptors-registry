@@ -1,0 +1,340 @@
+{
+  "name" : "Debezium Decision To Headers",
+  "type" : "transformation",
+  "version" : "${project.version}",
+  "metadata" : {
+    "description" : ""
+  },
+  "properties" : [ {
+    "name" : "decision.provider",
+    "type" : "string",
+    "default" : "jev",
+    "display" : {
+      "label" : "Decision provider.",
+      "description" : "Name of the decision service provider, discovered via the Java service loader. The Default: jev",
+      "group" : "Advanced",
+      "groupOrder" : 0,
+      "width" : "short",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "state.fields",
+    "type" : "list",
+    "required" : true,
+    "display" : {
+      "label" : "Fields forming the state.",
+      "description" : "Comma separated paths of the fields of the record value envelope which are sent to the decision service, nested fields are separated by a dot, e.g. 'after.name,after.description' or 'before.description,after.description'.",
+      "group" : "Advanced",
+      "groupOrder" : 1,
+      "width" : "medium",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "state.format",
+    "type" : "string",
+    "default" : "json",
+    "display" : {
+      "label" : "State format.",
+      "description" : "Format of the state sent to the decision service. With 'json' the state is an object keyed by the configured field paths, with 'text' the non-null values are converted to strings and joined by a new line. Default: json",
+      "group" : "Advanced",
+      "groupOrder" : 2,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "json", "text" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "questions",
+    "type" : "list",
+    "required" : true,
+    "display" : {
+      "label" : "Questions.",
+      "description" : "Comma separated names of the questions to be answered for every record. Every question is described by the options 'questions.<name>.type' (choice, score, yesno or noul), 'questions.<name>.instructions' and 'questions.<name>.criteria.<key>'. The names must match [A-Za-z][A-Za-z0-9_-]{0,63} and 'model', 'status' and 'error' are reserved.",
+      "group" : "Advanced",
+      "groupOrder" : 3,
+      "width" : "medium",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "headers.details",
+    "type" : "boolean",
+    "default" : "true",
+    "display" : {
+      "label" : "Write detail headers.",
+      "description" : "Whether to write also the '.confidence' and '.probabilities' headers of the questions. Default: true",
+      "group" : "Advanced",
+      "groupOrder" : 4,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "decision.error.mode",
+    "type" : "string",
+    "default" : "fail",
+    "display" : {
+      "label" : "Error mode.",
+      "description" : "Reaction to a failed evaluation. With 'fail' the transformation throws an exception, with 'skip' it logs a warning and passes the record unchanged, with 'header' it logs a warning and writes the '__debezium.ai.decision.status' and '__debezium.ai.decision.error' headers. Default: fail",
+      "group" : "Advanced",
+      "groupOrder" : 5,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "fail", "header", "skip" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.api.key",
+    "type" : "string",
+    "display" : {
+      "label" : "Jev API key.",
+      "description" : "API key required by the Jev API.",
+      "group" : "Advanced",
+      "groupOrder" : 6,
+      "width" : "short",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.base.url",
+    "type" : "string",
+    "default" : "https://api.typesafe.ai",
+    "display" : {
+      "label" : "Jev base URL.",
+      "description" : "Base URL of the Jev API, only the 'http' and 'https' schemes are allowed (defaults to https://api.typesafe.ai). Default: https://api.typesafe.ai",
+      "group" : "Advanced",
+      "groupOrder" : 7,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.model",
+    "type" : "string",
+    "default" : "jev-latest",
+    "display" : {
+      "label" : "Jev model.",
+      "description" : "Model or model alias used for the decisions (defaults to jev-latest). Default: jev-latest",
+      "group" : "Advanced",
+      "groupOrder" : 8,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.request.timeout.ms",
+    "type" : "number",
+    "default" : "10000",
+    "display" : {
+      "label" : "Jev request timeout.",
+      "description" : "Milliseconds to wait for a single attempt of the Jev API call (defaults to 10000). Default: 10000",
+      "group" : "Advanced",
+      "groupOrder" : 9,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.connect.timeout.ms",
+    "type" : "number",
+    "default" : "5000",
+    "display" : {
+      "label" : "Jev connect timeout.",
+      "description" : "Milliseconds to wait for the connection to the Jev API to be established (defaults to 5000). Default: 5000",
+      "group" : "Advanced",
+      "groupOrder" : 10,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.retry.max.attempts",
+    "type" : "number",
+    "default" : "3",
+    "display" : {
+      "label" : "Jev maximum attempts.",
+      "description" : "Total number of attempts of a Jev API call including the first one (defaults to 3). Default: 3",
+      "group" : "Advanced",
+      "groupOrder" : 11,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.retry.initial.delay.ms",
+    "type" : "number",
+    "default" : "500",
+    "display" : {
+      "label" : "Jev initial retry delay.",
+      "description" : "Milliseconds to wait before the first retry, doubled for every further retry (defaults to 500). Default: 500",
+      "group" : "Advanced",
+      "groupOrder" : 12,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.retry.max.delay.ms",
+    "type" : "number",
+    "default" : "10000",
+    "display" : {
+      "label" : "Jev maximum retry delay.",
+      "description" : "Upper bound in milliseconds of the delay between two attempts (defaults to 10000). Default: 10000",
+      "group" : "Advanced",
+      "groupOrder" : 13,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "jev.long.context",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Jev long context.",
+      "description" : "Whether to enable the long context (262k tokens instead of 64k tokens per request) of the Jev API. Default: false",
+      "group" : "Advanced",
+      "groupOrder" : 14,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.api.key",
+    "type" : "string",
+    "display" : {
+      "label" : "Kev API key.",
+      "description" : "Optional API key for the Kev API.",
+      "group" : "Advanced",
+      "groupOrder" : 15,
+      "width" : "short",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.base.url",
+    "type" : "string",
+    "default" : "http://127.0.0.1:8009",
+    "display" : {
+      "label" : "Kev base URL.",
+      "description" : "Base URL of the Kev API, only the 'http' and 'https' schemes are allowed (defaults to http://127.0.0.1:8009). Default: http://127.0.0.1:8009",
+      "group" : "Advanced",
+      "groupOrder" : 16,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.model",
+    "type" : "string",
+    "default" : "kev-latest",
+    "display" : {
+      "label" : "Kev model.",
+      "description" : "Model or model alias used for the decisions (defaults to kev-latest). Default: kev-latest",
+      "group" : "Advanced",
+      "groupOrder" : 17,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.request.timeout.ms",
+    "type" : "number",
+    "default" : "10000",
+    "display" : {
+      "label" : "Kev request timeout.",
+      "description" : "Milliseconds to wait for a single attempt of the Kev API call (defaults to 10000). Default: 10000",
+      "group" : "Advanced",
+      "groupOrder" : 18,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.connect.timeout.ms",
+    "type" : "number",
+    "default" : "5000",
+    "display" : {
+      "label" : "Kev connect timeout.",
+      "description" : "Milliseconds to wait for the connection to the Kev API to be established (defaults to 5000). Default: 5000",
+      "group" : "Advanced",
+      "groupOrder" : 19,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.retry.max.attempts",
+    "type" : "number",
+    "default" : "3",
+    "display" : {
+      "label" : "Kev maximum attempts.",
+      "description" : "Total number of attempts of a Kev API call including the first one (defaults to 3). Default: 3",
+      "group" : "Advanced",
+      "groupOrder" : 20,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.retry.initial.delay.ms",
+    "type" : "number",
+    "default" : "500",
+    "display" : {
+      "label" : "Kev initial retry delay.",
+      "description" : "Milliseconds to wait before the first retry, doubled for every further retry (defaults to 500). Default: 500",
+      "group" : "Advanced",
+      "groupOrder" : 21,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "kev.retry.max.delay.ms",
+    "type" : "number",
+    "default" : "10000",
+    "display" : {
+      "label" : "Kev maximum retry delay.",
+      "description" : "Upper bound in milliseconds of the delay between two attempts (defaults to 10000). Default: 10000",
+      "group" : "Advanced",
+      "groupOrder" : 22,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  } ],
+  "groups" : [ {
+    "name" : "Advanced",
+    "order" : 10,
+    "description" : "Advanced configuration"
+  } ]
+}

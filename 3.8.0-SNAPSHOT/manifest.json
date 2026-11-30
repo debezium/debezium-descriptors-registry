@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "build": {
     "version": "3.8.0-SNAPSHOT",
-    "timestamp": "2026-11-30T01:59:50Z",
+    "timestamp": "2026-11-30T13:43:13Z",
     "sourceRepository": "debezium/debezium",
-    "sourceCommit": "f7d50ae",
+    "sourceCommit": "ed9e070",
     "sourceBranch": "main"
   },
   "components": {
@@ -513,6 +513,12 @@
       }
     ],
     "transformation": [
+      {
+        "class": "io.debezium.ai.decision.DecisionToHeaders",
+        "name": "Debezium Decision To Headers",
+        "description": "",
+        "descriptor": "transformation/io.debezium.ai.decision.DecisionToHeaders.json"
+      },
       {
         "class": "io.debezium.ai.docling.FieldToDocling",
         "name": "Debezium Field To Docling",
