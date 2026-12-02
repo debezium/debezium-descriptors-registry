@@ -1640,6 +1640,20 @@
     "validation" : [ ],
     "valueDependants" : [ ]
   }, {
+    "name" : "table.filter.excluded.cache.size",
+    "type" : "number",
+    "default" : "0",
+    "display" : {
+      "label" : "Excluded table cache size",
+      "description" : "The maximum number of excluded tables whose filter decision is cached. Beyond it the least recently used decisions are evicted and evaluated again when asked for. The default of 0 keeps every decision, which is fastest, but takes memory in proportion to the number of excluded tables on the server. Default: 0",
+      "group" : "Filters",
+      "groupOrder" : 9,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
     "name" : "database.sslmode",
     "type" : "string",
     "default" : "prefer",
