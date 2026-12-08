@@ -1084,7 +1084,7 @@
     "type" : "list",
     "display" : {
       "label" : "Include Fields",
-      "description" : "A comma-separated list of regular expressions matching fully-qualified names of fields that should be included in change events. The field names must be delimited by the format <topic>:<field> ",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be included in change events. The field names must be delimited by the format <topic>:<field> ",
       "group" : "Connector",
       "groupOrder" : 44,
       "width" : "long",
@@ -1097,7 +1097,7 @@
     "type" : "list",
     "display" : {
       "label" : "Exclude Fields",
-      "description" : "A comma-separated list of regular expressions matching fully-qualified names of fields that should be excluded from change events. The field names must be delimited by the format <topic>:<field> ",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be excluded from change events. The field names must be delimited by the format <topic>:<field> ",
       "group" : "Connector",
       "groupOrder" : 45,
       "width" : "long",

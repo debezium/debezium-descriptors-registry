@@ -75,6 +75,36 @@
     "validation" : [ ],
     "valueDependants" : [ ]
   }, {
+    "name" : "primary.key.mode",
+    "type" : "string",
+    "default" : "record_key",
+    "display" : {
+      "label" : "Primary key mode",
+      "description" : "The primary key mode. Default: record_key",
+      "group" : "Connector",
+      "groupOrder" : 5,
+      "width" : "short",
+      "importance" : "high"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "record_key", "record_value", "kafka", "record_header", "none" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "primary.key.fields",
+    "type" : "string",
+    "display" : {
+      "label" : "Comma-separated list of primary key field names",
+      "description" : "A comma-separated list of primary key field names. This is interpreted differently depending on primary.key.mode.",
+      "group" : "Connector",
+      "groupOrder" : 6,
+      "width" : "medium",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
     "name" : "batch.size",
     "type" : "number",
     "default" : "500",
@@ -82,9 +112,94 @@
       "label" : "Specifies how many records to attempt to batch together into the destination table, when possible. You can also configure the connector’s underlying consumer’s max.poll.records using consumer.override.max.poll.records in the connector configuration.",
       "description" : "Specifies how many records to attempt to batch together into the destination table, when possible. You can also configure the connector’s underlying consumer’s max.poll.records using consumer.override.max.poll.records in the connector configuration. Default: 500",
       "group" : "Connector",
-      "groupOrder" : 5,
+      "groupOrder" : 7,
       "width" : "short",
       "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "buffer.mode",
+    "type" : "string",
+    "default" : "deduplication",
+    "display" : {
+      "label" : "Buffer mode",
+      "description" : "Controls how keyed records are handled by the buffer. 'deduplication' (default) deduplicates records by key within a batch (last-write-wins). 'passthrough' preserves all events and splits batches at duplicate-key boundaries. Default: deduplication",
+      "group" : "Connector",
+      "groupOrder" : 8,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "passthrough", "deduplication" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "truncate.enabled",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Controls whether tables can be truncated by the connector",
+      "description" : "Whether to process debezium event `t` as truncate statement. Default: false",
+      "group" : "Connector",
+      "groupOrder" : 9,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "delete.enabled",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Controls whether records can be deleted by the connector",
+      "description" : "Whether to process delete events and remove the corresponding rows or documents. Requires primary.key.mode to be 'record_key', 'record_value', or 'record_header'. Default: false",
+      "group" : "Connector",
+      "groupOrder" : 10,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "field.include.list",
+    "type" : "list",
+    "display" : {
+      "label" : "Include Fields",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be included in change events. The field names must be delimited by the format <topic>:<field> ",
+      "group" : "Connector",
+      "groupOrder" : 11,
+      "width" : "long",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "field.exclude.list",
+    "type" : "list",
+    "display" : {
+      "label" : "Exclude Fields",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be excluded from change events. The field names must be delimited by the format <topic>:<field> ",
+      "group" : "Connector",
+      "groupOrder" : 12,
+      "width" : "long",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "cloud.events.schema.name.pattern",
+    "type" : "string",
+    "default" : ".*CloudEvents\\.Envelope$",
+    "display" : {
+      "label" : "CloudEvents messages schema name pattern",
+      "description" : "Regular expression pattern to identify CloudEvents messages by matching the schema name with this pattern. Default: .*CloudEvents\\.Envelope$",
+      "group" : "Connector",
+      "groupOrder" : 13,
+      "width" : "long",
+      "importance" : "low"
     },
     "validation" : [ ],
     "valueDependants" : [ ]

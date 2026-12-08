@@ -111,7 +111,7 @@
     "default" : "false",
     "display" : {
       "label" : "Controls whether records can be deleted by the connector",
-      "description" : "Whether to treat `null` record values as deletes. Requires primary.key.mode to be `record.key`. Default: false",
+      "description" : "Whether to process delete events and remove the corresponding rows or documents. Requires primary.key.mode to be 'record_key', 'record_value', or 'record_header'. Default: false",
       "group" : "Connector",
       "groupOrder" : 1,
       "width" : "short",
@@ -369,7 +369,7 @@
     "type" : "list",
     "display" : {
       "label" : "Include Fields",
-      "description" : "A comma-separated list of regular expressions matching fully-qualified names of fields that should be included in change events. The field names must be delimited by the format <topic>:<field> ",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be included in change events. The field names must be delimited by the format <topic>:<field> ",
       "group" : "Connector",
       "groupOrder" : 19,
       "width" : "long",
@@ -382,7 +382,7 @@
     "type" : "list",
     "display" : {
       "label" : "Exclude Fields",
-      "description" : "A comma-separated list of regular expressions matching fully-qualified names of fields that should be excluded from change events. The field names must be delimited by the format <topic>:<field> ",
+      "description" : "A comma-separated list of regular expressions matching fully-qualified names of value fields that should be excluded from change events. The field names must be delimited by the format <topic>:<field> ",
       "group" : "Connector",
       "groupOrder" : 20,
       "width" : "long",
