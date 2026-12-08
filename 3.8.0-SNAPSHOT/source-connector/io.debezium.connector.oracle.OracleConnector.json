@@ -225,10 +225,10 @@
     } ],
     "valueDependants" : [ {
       "values" : [ "logminer" ],
-      "dependants" : [ "database.url", "log.mining.archive.log.only.mode", "log.mining.archive.log.only.scn.poll.interval.ms", "log.mining.buffer.deferred.transaction.retention.ms", "log.mining.buffer.deferred.transaction.start", "log.mining.buffer.drop.on.stop", "log.mining.buffer.ehcache.events.config", "log.mining.buffer.ehcache.global.config", "log.mining.buffer.ehcache.processedtransactions.config", "log.mining.buffer.ehcache.schemachanges.config", "log.mining.buffer.ehcache.transactions.config", "log.mining.buffer.infinispan.cache.events", "log.mining.buffer.infinispan.cache.global", "log.mining.buffer.infinispan.cache.processed_transactions", "log.mining.buffer.infinispan.cache.schema_changes", "log.mining.buffer.infinispan.cache.transactions", "log.mining.buffer.reread.transactions", "log.mining.buffer.track.client_id", "log.mining.buffer.track.commit_timestamp", "log.mining.buffer.track.rs_id", "log.mining.buffer.track.start_timestamp", "log.mining.buffer.track.username", "log.mining.buffer.transaction.events.threshold", "log.mining.buffer.type", "log.mining.clientid.exclude.list", "log.mining.clientid.include.list", "log.mining.flush.table.name", "log.mining.include.internal.events", "log.mining.include.redo.sql", "log.mining.log.count.growth.max", "log.mining.log.count.min", "log.mining.path.dictionary", "log.mining.poll.interval.ms", "log.mining.query.filter.mode", "log.mining.read.only", "log.mining.restart.connection", "log.mining.session.max.ms", "log.mining.strategy", "log.mining.transaction.retention.ms", "log.mining.username.exclude.list", "log.mining.username.include.list", "log.mining.window.max.ms", "rac.nodes" ]
+      "dependants" : [ "database.url", "log.mining.archive.log.only.mode", "log.mining.archive.log.only.scn.poll.interval.ms", "log.mining.buffer.chunk.size", "log.mining.buffer.compression", "log.mining.buffer.deferred.transaction.retention.ms", "log.mining.buffer.deferred.transaction.start", "log.mining.buffer.drop.on.stop", "log.mining.buffer.ehcache.events.config", "log.mining.buffer.ehcache.global.config", "log.mining.buffer.ehcache.processedtransactions.config", "log.mining.buffer.ehcache.schemachanges.config", "log.mining.buffer.ehcache.transactions.config", "log.mining.buffer.growth.max", "log.mining.buffer.infinispan.cache.events", "log.mining.buffer.infinispan.cache.global", "log.mining.buffer.infinispan.cache.processed_transactions", "log.mining.buffer.infinispan.cache.schema_changes", "log.mining.buffer.infinispan.cache.transactions", "log.mining.buffer.reread.transactions", "log.mining.buffer.track.client_id", "log.mining.buffer.track.commit_timestamp", "log.mining.buffer.track.rs_id", "log.mining.buffer.track.start_timestamp", "log.mining.buffer.track.username", "log.mining.buffer.transaction.events.threshold", "log.mining.buffer.type", "log.mining.clientid.exclude.list", "log.mining.clientid.include.list", "log.mining.flush.table.name", "log.mining.include.internal.events", "log.mining.include.redo.sql", "log.mining.log.count.growth.max", "log.mining.log.count.min", "log.mining.path.dictionary", "log.mining.poll.interval.ms", "log.mining.query.filter.mode", "log.mining.read.only", "log.mining.restart.connection", "log.mining.session.max.ms", "log.mining.strategy", "log.mining.transaction.retention.ms", "log.mining.username.exclude.list", "log.mining.username.include.list", "log.mining.window.max.ms", "rac.nodes" ]
     }, {
       "values" : [ "logminer_unbuffered" ],
-      "dependants" : [ "database.url", "log.mining.archive.log.only.mode", "log.mining.archive.log.only.scn.poll.interval.ms", "log.mining.buffer.deferred.transaction.retention.ms", "log.mining.buffer.deferred.transaction.start", "log.mining.buffer.drop.on.stop", "log.mining.buffer.ehcache.events.config", "log.mining.buffer.ehcache.global.config", "log.mining.buffer.ehcache.processedtransactions.config", "log.mining.buffer.ehcache.schemachanges.config", "log.mining.buffer.ehcache.transactions.config", "log.mining.buffer.infinispan.cache.events", "log.mining.buffer.infinispan.cache.global", "log.mining.buffer.infinispan.cache.processed_transactions", "log.mining.buffer.infinispan.cache.schema_changes", "log.mining.buffer.infinispan.cache.transactions", "log.mining.buffer.reread.transactions", "log.mining.buffer.track.client_id", "log.mining.buffer.track.commit_timestamp", "log.mining.buffer.track.rs_id", "log.mining.buffer.track.start_timestamp", "log.mining.buffer.track.username", "log.mining.buffer.transaction.events.threshold", "log.mining.buffer.type", "log.mining.clientid.exclude.list", "log.mining.clientid.include.list", "log.mining.flush.table.name", "log.mining.include.internal.events", "log.mining.include.redo.sql", "log.mining.log.count.growth.max", "log.mining.log.count.min", "log.mining.path.dictionary", "log.mining.poll.interval.ms", "log.mining.query.filter.mode", "log.mining.read.only", "log.mining.restart.connection", "log.mining.session.max.ms", "log.mining.strategy", "log.mining.transaction.retention.ms", "log.mining.username.exclude.list", "log.mining.username.include.list", "log.mining.window.max.ms", "rac.nodes" ]
+      "dependants" : [ "database.url", "log.mining.archive.log.only.mode", "log.mining.archive.log.only.scn.poll.interval.ms", "log.mining.buffer.chunk.size", "log.mining.buffer.compression", "log.mining.buffer.deferred.transaction.retention.ms", "log.mining.buffer.deferred.transaction.start", "log.mining.buffer.drop.on.stop", "log.mining.buffer.ehcache.events.config", "log.mining.buffer.ehcache.global.config", "log.mining.buffer.ehcache.processedtransactions.config", "log.mining.buffer.ehcache.schemachanges.config", "log.mining.buffer.ehcache.transactions.config", "log.mining.buffer.growth.max", "log.mining.buffer.infinispan.cache.events", "log.mining.buffer.infinispan.cache.global", "log.mining.buffer.infinispan.cache.processed_transactions", "log.mining.buffer.infinispan.cache.schema_changes", "log.mining.buffer.infinispan.cache.transactions", "log.mining.buffer.reread.transactions", "log.mining.buffer.track.client_id", "log.mining.buffer.track.commit_timestamp", "log.mining.buffer.track.rs_id", "log.mining.buffer.track.start_timestamp", "log.mining.buffer.track.username", "log.mining.buffer.transaction.events.threshold", "log.mining.buffer.type", "log.mining.clientid.exclude.list", "log.mining.clientid.include.list", "log.mining.flush.table.name", "log.mining.include.internal.events", "log.mining.include.redo.sql", "log.mining.log.count.growth.max", "log.mining.log.count.min", "log.mining.path.dictionary", "log.mining.poll.interval.ms", "log.mining.query.filter.mode", "log.mining.read.only", "log.mining.restart.connection", "log.mining.session.max.ms", "log.mining.strategy", "log.mining.transaction.retention.ms", "log.mining.username.exclude.list", "log.mining.username.include.list", "log.mining.window.max.ms", "rac.nodes" ]
     }, {
       "values" : [ "xstream" ],
       "dependants" : [ "xstream.out.server.name" ]
@@ -457,7 +457,7 @@
     "default" : "false",
     "display" : {
       "label" : "Controls whether the buffer cache is dropped when connector is stopped",
-      "description" : "When set to true the underlying buffer cache is not retained when the connector is stopped. When set to false (the default), the buffer cache is retained across restarts. Default: false",
+      "description" : "When set to true the underlying buffer cache is not retained when the connector is stopped. When set to false (the default), the buffer cache is left in place when the connector stops, and the connector clears it when it starts again. Default: false",
       "group" : "Connection Advanced",
       "groupOrder" : 17,
       "width" : "short",
@@ -483,7 +483,7 @@
     "type" : "string",
     "display" : {
       "label" : "Infinispan 'transactions' cache configuration",
-      "description" : "Specifies the XML configuration for the Infinispan 'transactions' cache",
+      "description" : "No longer used; transactions are kept on the heap and the 'transactions' cache has been removed.",
       "group" : "Connection Advanced",
       "groupOrder" : 19,
       "width" : "long",
@@ -509,7 +509,7 @@
     "type" : "string",
     "display" : {
       "label" : "Infinispan 'processed-transactions' cache configuration",
-      "description" : "Specifies the XML configuration for the Infinispan 'processed-transactions' cache",
+      "description" : "No longer used; recently processed transactions are kept on the heap and the 'processed-transactions' cache has been removed.",
       "group" : "Connection Advanced",
       "groupOrder" : 21,
       "width" : "long",
@@ -522,7 +522,7 @@
     "type" : "string",
     "display" : {
       "label" : "Infinispan 'schema-changes' cache configuration",
-      "description" : "Specifies the XML configuration for the Infinispan 'schema-changes' cache",
+      "description" : "No longer used; the 'schema-changes' cache has been removed.",
       "group" : "Connection Advanced",
       "groupOrder" : 22,
       "width" : "long",
@@ -536,7 +536,7 @@
     "default" : "0",
     "display" : {
       "label" : "The maximum number of events a transaction can have before being discarded.",
-      "description" : "The number of events a transaction can include before the transaction is discarded. This is useful for managing buffer memory and/or space when dealing with very large transactions. Defaults to 0, meaning that no threshold is applied and transactions can have unlimited events. Default: 0",
+      "description" : "The number of events a transaction can include before the transaction is discarded. This is useful for managing buffer memory and/or space when dealing with very large transactions. Changes undone by a rollback to a savepoint count toward the threshold until the transaction commits. Defaults to 0, meaning that no threshold is applied and transactions can have unlimited events. Default: 0",
       "group" : "Connection Advanced",
       "groupOrder" : 23,
       "width" : "short",
@@ -676,12 +676,11 @@
   }, {
     "name" : "log.mining.include.internal.events",
     "type" : "boolean",
-    "default" : "false",
     "display" : {
-      "label" : "Specifies whether the connector supports mining INTERNAL events",
-      "description" : "When set to 'false', the default, INTERNAL events will not be captured. When 'lob.enabled' is 'true' and all LOB columns of an operation are stored out-of-line, INTERNAL events provide the ROW_IDs necessary for accurate ROLLBACK TO SAVEPOINT handling. NOTE: Enabling this may significantly increase the volume of events returned by LogMiner. Default: false",
+      "label" : "Specifies whether the connector mines INTERNAL events",
+      "description" : "No longer used; INTERNAL events are always mined.",
       "group" : "Connection Advanced",
-      "groupOrder" : 39,
+      "groupOrder" : 40,
       "width" : "short",
       "importance" : "low"
     },
@@ -695,7 +694,7 @@
       "label" : "The logical source to stream changes from",
       "description" : "The configured logical source name in the OpenLogReplicator configuration that is to stream changes",
       "group" : "Connection Advanced",
-      "groupOrder" : 40,
+      "groupOrder" : 41,
       "width" : "short",
       "importance" : "low"
     },
@@ -709,7 +708,7 @@
       "label" : "The hostname of the OpenLogReplicator network service",
       "description" : "The hostname of the OpenLogReplicator network service",
       "group" : "Connection Advanced",
-      "groupOrder" : 41,
+      "groupOrder" : 42,
       "width" : "medium",
       "importance" : "low"
     },
@@ -723,7 +722,7 @@
       "label" : "The port of the OpenLogReplicator network service",
       "description" : "The port of the OpenLogReplicator network service",
       "group" : "Connection Advanced",
-      "groupOrder" : 42,
+      "groupOrder" : 43,
       "width" : "medium",
       "importance" : "low"
     },
@@ -736,7 +735,7 @@
       "label" : "Defines any global configuration for the Ehcache transaction buffer",
       "description" : "Specifies any Ehcache global configurations such as services or persistence. This cannot include <cache/> nor <default-serializers/> tags as these are managed by Debezium.",
       "group" : "Connection Advanced",
-      "groupOrder" : 43,
+      "groupOrder" : 44,
       "width" : "long",
       "importance" : "low"
     },
@@ -747,9 +746,9 @@
     "type" : "string",
     "display" : {
       "label" : "Defines the partial ehcache configuration for the transaction cache",
-      "description" : "Specifies the inner body the Ehcache <cache/> tag for the transaction cache, but should not include the <key-type/> nor the <value-type/> attributes as these are managed by Debezium.",
+      "description" : "No longer used; transactions are kept on the heap and the 'transactions' cache has been removed.",
       "group" : "Connection Advanced",
-      "groupOrder" : 44,
+      "groupOrder" : 45,
       "width" : "long",
       "importance" : "low"
     },
@@ -760,9 +759,9 @@
     "type" : "string",
     "display" : {
       "label" : "Defines the partial ehcache configuration for the processed transaction cache",
-      "description" : "Specifies the inner body the Ehcache <cache/> tag for the processed transaction cache, but should not include the <key-type/> nor the <value-type/> attributes as these are managed by Debezium.",
+      "description" : "No longer used; recently processed transactions are kept on the heap and the 'processed-transactions' cache has been removed.",
       "group" : "Connection Advanced",
-      "groupOrder" : 45,
+      "groupOrder" : 46,
       "width" : "long",
       "importance" : "low"
     },
@@ -773,9 +772,9 @@
     "type" : "string",
     "display" : {
       "label" : "Defines the partial ehcache configuration for the schema changes cache",
-      "description" : "Specifies the inner body the Ehcache <cache/> tag for the schema changes cache, but should not include the <key-type/> nor the <value-type/> attributes as these are managed by Debezium.",
+      "description" : "No longer used; the schema changes cache has been removed.",
       "group" : "Connection Advanced",
-      "groupOrder" : 46,
+      "groupOrder" : 47,
       "width" : "long",
       "importance" : "low"
     },
@@ -788,7 +787,7 @@
       "label" : "Defines the partial ehcache configuration for the events cache",
       "description" : "Specifies the inner body the Ehcache <cache/> tag for the events cache, but should not include the <key-type/> nor the <value-type/> attributes as these are managed by Debezium.",
       "group" : "Connection Advanced",
-      "groupOrder" : 47,
+      "groupOrder" : 48,
       "width" : "long",
       "importance" : "low"
     },
@@ -801,7 +800,7 @@
       "label" : "List of client ids to include from LogMiner query",
       "description" : "Comma separated list of client ids to include from LogMiner query.",
       "group" : "Connection Advanced",
-      "groupOrder" : 49,
+      "groupOrder" : 50,
       "width" : "short",
       "importance" : "low"
     },
@@ -814,7 +813,7 @@
       "label" : "List of client ids to exclude from LogMiner query",
       "description" : "Comma separated list of client ids to exclude from LogMiner query.",
       "group" : "Connection Advanced",
-      "groupOrder" : 50,
+      "groupOrder" : 51,
       "width" : "short",
       "importance" : "low"
     },
@@ -828,7 +827,7 @@
       "label" : "Use deferred transaction start behavior",
       "description" : "Controls whether transaction start events are deferred when using buffered LogMiner. When enabled, transaction start events are stored in a lightweight metadata map. Transactions are only promoted to the transaction cache when a DML event is observed. The mining window is not pinned by transactions, allowing a block-by-block sliding window. Default: false",
       "group" : "Connection Advanced",
-      "groupOrder" : 52,
+      "groupOrder" : 53,
       "width" : "short",
       "importance" : "low"
     },
@@ -842,7 +841,7 @@
       "label" : "Deferred transaction retention",
       "description" : "Duration in milliseconds to retain deferred transaction metadata for transactions that never emit a DML event. By default, deferred transaction metadata is retained for 24 hours. This is independent of log.mining.transaction.retention.ms which governs cached transactions with events. Default: 86400000",
       "group" : "Connection Advanced",
-      "groupOrder" : 53,
+      "groupOrder" : 54,
       "width" : "short",
       "importance" : "medium"
     },
@@ -856,7 +855,7 @@
       "label" : "Re-read buffered transactions",
       "description" : "Controls whether each mining step re-reads buffered transactions from the start of the oldest in-flight transaction while the transaction buffer is not empty. When enabled (the default), changes that LogMiner returns after a mining step with a lower SCN than rows already read are captured. When disabled, the read position advances to the last processed SCN when 'lob.enabled' is false or when 'log.mining.buffer.deferred.transaction.start' is enabled, which reduces re-reads but can silently lose changes to tables with out-of-line LOB or XML columns. Default: true",
       "group" : "Connection Advanced",
-      "groupOrder" : 54,
+      "groupOrder" : 55,
       "width" : "short",
       "importance" : "low"
     },
@@ -869,11 +868,59 @@
       "label" : "Defines the dictionary path for the mining session",
       "description" : "This is required when using the connector against a read-only database replica.",
       "group" : "Connection Advanced",
-      "groupOrder" : 55,
+      "groupOrder" : 56,
       "width" : "long",
       "importance" : "low"
     },
     "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "log.mining.buffer.chunk.size",
+    "type" : "number",
+    "default" : "65536",
+    "display" : {
+      "label" : "Transaction buffer payload chunk size",
+      "description" : "The size in bytes of the chunks in which the transaction buffer stores the redo SQL and other values of the consecutive events of a transaction. A full chunk is compressed as log.mining.buffer.compression specifies, and stored on the heap for the memory buffer type, or in the events cache for the Ehcache and Infinispan buffer types. Default: 65536",
+      "group" : "Connection Advanced",
+      "groupOrder" : 57,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "log.mining.buffer.compression",
+    "type" : "string",
+    "default" : "lz4",
+    "display" : {
+      "label" : "Transaction buffer chunk compression",
+      "description" : "Specifies how the transaction buffer compresses a payload chunk once it is full. Compression reduces the space that a transaction's redo SQL occupies, on the heap or in the events cache, at the cost of compressing each chunk while mining and decompressing it when the transaction commits. \nlz4 - Chunks are compressed with LZ4.\nnone - Chunks are not compressed, for use where space is plentiful or the stored data does not compress well. Default: lz4",
+      "group" : "Connection Advanced",
+      "groupOrder" : 58,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "lz4", "none" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "log.mining.buffer.growth.max",
+    "type" : "number",
+    "default" : "65536",
+    "display" : {
+      "label" : "Transaction buffer growth cap",
+      "description" : "The most event slots by which the transaction buffer grows the per-event arrays of a transaction at a time. The arrays double until a step reaches this value and grow by this value from then on, which bounds the unused slots of a large transaction. Every buffer type keeps these arrays on the heap. The arrays are copied each time they grow, so a lower value copies the events of a large transaction more often. The value must be at least 1024. Default: 65536",
+      "group" : "Connection Advanced",
+      "groupOrder" : 59,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ {
+      "type" : "min",
+      "min" : 1024
+    } ],
     "valueDependants" : [ ]
   }, {
     "name" : "log.mining.log.count.min",
@@ -883,7 +930,7 @@
       "label" : "Minimum number of logs per redo thread to mine",
       "description" : "Specifies the minimum number of logs to mine per redo thread. Setting this to 0 disables the cap, and all available logs are mined in a single pass. Default: 2",
       "group" : "Connection Advanced",
-      "groupOrder" : 60,
+      "groupOrder" : 65,
       "width" : "short",
       "importance" : "medium"
     },
@@ -897,7 +944,7 @@
       "label" : "Maximum automatic growth of the log count per redo thread",
       "description" : "Specifies the maximum number of logs per redo thread the mining window grows to automatically when a long-running transaction holds the window start in place. Defaults to 4. A 'log.mining.log.count.min' above this value takes precedence. The mining window may exceed this count when re-covering previously mined logs; the value bounds automatic growth, not the window itself. Default: 4",
       "group" : "Connection Advanced",
-      "groupOrder" : 61,
+      "groupOrder" : 66,
       "width" : "short",
       "importance" : "medium"
     },
