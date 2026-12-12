@@ -332,13 +332,55 @@
     "validation" : [ ],
     "valueDependants" : [ ]
   }, {
+    "name" : "lazyInitialization",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Lazy Initialization",
+      "description" : "Defer the connection to the broker until the first use. Default: false",
+      "group" : "Advanced",
+      "groupOrder" : 24,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "forceLeaderForProducers",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Force Leader For Producers",
+      "description" : "Force producers to connect to the stream leader node. Default: false",
+      "group" : "Advanced",
+      "groupOrder" : 25,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "locatorConnectionCount",
+    "type" : "number",
+    "default" : "1",
+    "display" : {
+      "label" : "Locator Connection Count",
+      "description" : "Number of locator connections to use. Default: 1",
+      "group" : "Advanced",
+      "groupOrder" : 26,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
     "name" : "stream",
     "type" : "string",
     "display" : {
       "label" : "Stream",
       "description" : "Stream name.",
       "group" : "Advanced",
-      "groupOrder" : 24,
+      "groupOrder" : 27,
       "width" : "medium",
       "importance" : "high"
     },
@@ -351,7 +393,7 @@
       "label" : "Stream Max Age",
       "description" : "Maximum age for stream messages.",
       "group" : "Advanced",
-      "groupOrder" : 25,
+      "groupOrder" : 28,
       "width" : "medium",
       "importance" : "low"
     },
@@ -364,7 +406,7 @@
       "label" : "Stream Max Length",
       "description" : "Maximum length for stream in bytes.",
       "group" : "Advanced",
-      "groupOrder" : 26,
+      "groupOrder" : 29,
       "width" : "medium",
       "importance" : "low"
     },
@@ -377,7 +419,7 @@
       "label" : "Stream Max Segment Size",
       "description" : "Maximum segment size for stream in bytes.",
       "group" : "Advanced",
-      "groupOrder" : 27,
+      "groupOrder" : 30,
       "width" : "medium",
       "importance" : "low"
     },
@@ -391,7 +433,7 @@
       "label" : "Super Stream Enable",
       "description" : "Enable super stream. Default: false",
       "group" : "Advanced",
-      "groupOrder" : 28,
+      "groupOrder" : 31,
       "width" : "short",
       "importance" : "medium"
     },
@@ -405,7 +447,7 @@
       "label" : "Super Stream Partitions",
       "description" : "Number of partitions for super stream. Default: 3",
       "group" : "Advanced",
-      "groupOrder" : 29,
+      "groupOrder" : 32,
       "width" : "short",
       "importance" : "medium"
     },
@@ -418,7 +460,7 @@
       "label" : "Super Stream Binding Keys",
       "description" : "Binding keys for super stream.",
       "group" : "Advanced",
-      "groupOrder" : 30,
+      "groupOrder" : 33,
       "width" : "long",
       "importance" : "low"
     },
@@ -431,7 +473,7 @@
       "label" : "Producer Name",
       "description" : "Producer name.",
       "group" : "Advanced",
-      "groupOrder" : 31,
+      "groupOrder" : 34,
       "width" : "medium",
       "importance" : "low"
     },
@@ -444,7 +486,7 @@
       "label" : "Producer Filter Value",
       "description" : "Producer filter value.",
       "group" : "Advanced",
-      "groupOrder" : 32,
+      "groupOrder" : 35,
       "width" : "medium",
       "importance" : "low"
     },
@@ -458,7 +500,7 @@
       "label" : "Producer Batch Size",
       "description" : "Producer batch size. Default: 100",
       "group" : "Advanced",
-      "groupOrder" : 33,
+      "groupOrder" : 36,
       "width" : "short",
       "importance" : "medium"
     },
@@ -472,7 +514,7 @@
       "label" : "Producer Sub Entry Size",
       "description" : "Producer sub-entry size. Default: 1",
       "group" : "Advanced",
-      "groupOrder" : 34,
+      "groupOrder" : 37,
       "width" : "short",
       "importance" : "low"
     },
@@ -486,7 +528,7 @@
       "label" : "Producer Max Unconfirmed Messages",
       "description" : "Maximum number of unconfirmed messages. Default: 10000",
       "group" : "Advanced",
-      "groupOrder" : 35,
+      "groupOrder" : 38,
       "width" : "short",
       "importance" : "medium"
     },
@@ -500,7 +542,7 @@
       "label" : "Producer Batch Publishing Delay (ms)",
       "description" : "Producer batch publishing delay in milliseconds. Default: 100",
       "group" : "Advanced",
-      "groupOrder" : 36,
+      "groupOrder" : 39,
       "width" : "short",
       "importance" : "medium"
     },
@@ -514,7 +556,7 @@
       "label" : "Producer Confirm Timeout (seconds)",
       "description" : "Producer confirm timeout in seconds. Default: 30",
       "group" : "Advanced",
-      "groupOrder" : 37,
+      "groupOrder" : 40,
       "width" : "short",
       "importance" : "medium"
     },
@@ -528,7 +570,7 @@
       "label" : "Producer Enqueue Timeout (seconds)",
       "description" : "Producer enqueue timeout in seconds. Default: 10",
       "group" : "Advanced",
-      "groupOrder" : 38,
+      "groupOrder" : 41,
       "width" : "short",
       "importance" : "medium"
     },
@@ -542,7 +584,7 @@
       "label" : "Batch Confirm Timeout (seconds)",
       "description" : "Batch confirm timeout in seconds. Default: 30",
       "group" : "Advanced",
-      "groupOrder" : 39,
+      "groupOrder" : 42,
       "width" : "short",
       "importance" : "medium"
     },
@@ -556,7 +598,7 @@
       "label" : "Null Value",
       "description" : "Value to use when record value is null. Default: default",
       "group" : "Advanced",
-      "groupOrder" : 40,
+      "groupOrder" : 43,
       "width" : "short",
       "importance" : "low"
     },
