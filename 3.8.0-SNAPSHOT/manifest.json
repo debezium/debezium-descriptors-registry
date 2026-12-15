@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "build": {
     "version": "3.8.0-SNAPSHOT",
-    "timestamp": "2026-12-14T13:57:44Z",
+    "timestamp": "2026-12-15T02:03:57Z",
     "sourceRepository": "debezium/debezium",
-    "sourceCommit": "b02c977",
+    "sourceCommit": "3992811",
     "sourceBranch": "main"
   },
   "components": {
