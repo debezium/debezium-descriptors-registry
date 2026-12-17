@@ -1,0 +1,104 @@
+{
+  "name" : "Debezium Decision To Headers",
+  "type" : "transformation",
+  "version" : "${project.version}",
+  "metadata" : {
+    "description" : ""
+  },
+  "properties" : [ {
+    "name" : "decision.provider",
+    "type" : "string",
+    "default" : "jev",
+    "display" : {
+      "label" : "Decision provider.",
+      "description" : "Name of the decision service provider, discovered via the Java service loader. The Default: jev",
+      "group" : "Advanced",
+      "groupOrder" : 0,
+      "width" : "short",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "state.fields",
+    "type" : "list",
+    "required" : true,
+    "display" : {
+      "label" : "Fields forming the state.",
+      "description" : "Comma separated paths of the fields of the record value envelope which are sent to the decision service, nested fields are separated by a dot, e.g. 'after.name,after.description' or 'before.description,after.description'.",
+      "group" : "Advanced",
+      "groupOrder" : 1,
+      "width" : "medium",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "state.format",
+    "type" : "string",
+    "default" : "json",
+    "display" : {
+      "label" : "State format.",
+      "description" : "Format of the state sent to the decision service. With 'json' the state is an object keyed by the configured field paths, with 'text' the non-null values are converted to strings and joined by a new line. Default: json",
+      "group" : "Advanced",
+      "groupOrder" : 2,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "json", "text" ]
+    } ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "questions",
+    "type" : "list",
+    "required" : true,
+    "display" : {
+      "label" : "Questions.",
+      "description" : "Comma separated names of the questions to be answered for every record. Every question is described by the options 'questions.<name>.type' (choice, score, yesno or noul), 'questions.<name>.instructions' and 'questions.<name>.criteria.<key>'. The names must match [A-Za-z][A-Za-z0-9_-]{0,63} and 'model', 'status' and 'error' are reserved.",
+      "group" : "Advanced",
+      "groupOrder" : 3,
+      "width" : "medium",
+      "importance" : "high"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "headers.details",
+    "type" : "boolean",
+    "default" : "true",
+    "display" : {
+      "label" : "Write detail headers.",
+      "description" : "Whether to write also the '.confidence' and '.probabilities' headers of the questions. Default: true",
+      "group" : "Advanced",
+      "groupOrder" : 4,
+      "width" : "short",
+      "importance" : "low"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
+    "name" : "decision.error.mode",
+    "type" : "string",
+    "default" : "fail",
+    "display" : {
+      "label" : "Error mode.",
+      "description" : "Reaction to a failed evaluation. With 'fail' the transformation throws an exception, with 'skip' it logs a warning and passes the record unchanged, with 'header' it logs a warning and writes the '__debezium.ai.decision.status' and '__debezium.ai.decision.error' headers. Default: fail",
+      "group" : "Advanced",
+      "groupOrder" : 5,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ {
+      "type" : "enum",
+      "values" : [ "fail", "header", "skip" ]
+    } ],
+    "valueDependants" : [ ]
+  } ],
+  "groups" : [ {
+    "name" : "Advanced",
+    "order" : 10,
+    "description" : "Advanced configuration"
+  } ]
+}
