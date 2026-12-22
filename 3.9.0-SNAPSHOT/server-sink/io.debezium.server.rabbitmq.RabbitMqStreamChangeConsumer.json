@@ -118,6 +118,20 @@
     "validation" : [ ],
     "valueDependants" : [ ]
   }, {
+    "name" : "failOnUnroutable",
+    "type" : "boolean",
+    "default" : "false",
+    "display" : {
+      "label" : "Fail on unroutable",
+      "description" : "Publish with the AMQP mandatory flag and fail the batch if a message cannot be routed to any queue. Default: false",
+      "group" : "Advanced",
+      "groupOrder" : 8,
+      "width" : "short",
+      "importance" : "medium"
+    },
+    "validation" : [ ],
+    "valueDependants" : [ ]
+  }, {
     "name" : "null.value",
     "type" : "string",
     "default" : "default",
@@ -125,7 +139,7 @@
       "label" : "Null Value",
       "description" : "Value to use when record value is null. Default: default",
       "group" : "Advanced",
-      "groupOrder" : 8,
+      "groupOrder" : 9,
       "width" : "short",
       "importance" : "low"
     },
